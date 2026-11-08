@@ -4,8 +4,8 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 
-const DECK_PDF = "/investors/LoveJoy_Health_Investor_Deck_v6.pdf";
-const ONE_PAGER_PDF = "/investors/LoveJoy_Health_Investor_One_Pager_v6.pdf";
+const DECK_PDF = "/investors/LoveJoy_Health_Investor_Deck.pdf";
+const ONE_PAGER_PDF = "/investors/LoveJoy_Health_Investor_One_Pager.pdf";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Investors",
@@ -28,11 +28,11 @@ export default function InvestorsPage() {
           <article className="rounded-[1.75rem] border border-border bg-white p-8 shadow-[0_16px_48px_rgba(2,24,72,0.08)]">
             <p className="type-eyebrow text-navy">Pitch deck</p>
             <h2 className="mt-3 type-section text-navy-deep">
-              13-slide overview
+              18-slide overview
             </h2>
             <p className="mt-3 type-body-sm text-muted">
-              The problem, the platform, customers, market, team, and the
-              Pre-Seed raise.
+              The problem, the platform, progress, pricing, market, team, and
+              what comes next.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link
@@ -43,7 +43,7 @@ export default function InvestorsPage() {
               </Link>
               <a
                 href={DECK_PDF}
-                download="LoveJoy_Health_Investor_Deck_v6.pdf"
+                download="LoveJoy_Health_Investor_Deck.pdf"
                 className="text-sm font-semibold text-navy/70 transition hover:text-navy-deep"
               >
                 Download PDF
@@ -68,7 +68,7 @@ export default function InvestorsPage() {
               </Link>
               <a
                 href={ONE_PAGER_PDF}
-                download="LoveJoy_Health_Investor_One_Pager_v6.pdf"
+                download="LoveJoy_Health_Investor_One_Pager.pdf"
                 className="text-sm font-semibold text-navy/70 transition hover:text-navy-deep"
               >
                 Download PDF

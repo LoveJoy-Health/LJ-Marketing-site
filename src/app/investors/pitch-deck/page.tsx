@@ -7,7 +7,7 @@ import { StoryDeck } from "@/components/StoryDeck";
 export const metadata: Metadata = buildPageMetadata({
   title: "Pitch Deck",
   description:
-    "LoveJoy Health Pre-Seed pitch — behavioral health technology and care delivery infrastructure, from referral through ongoing care.",
+    "LoveJoy Health investor pitch — behavioral health technology and care delivery infrastructure, from referral through ongoing care.",
   path: "/investors/pitch-deck",
 });
 
@@ -18,13 +18,13 @@ export default function InvestorPitchDeckPage() {
         <PageHero
           eyebrow="Investors"
           title="Pitch deck."
-          description="Use the arrows, dots, or keyboard to move through the deck. Open full screen for presenting, or download the Pre-Seed PDF."
+          description="Use the arrows, dots, or keyboard to move through the deck. Open full screen for presenting, or download the PDF."
         />
         <div className="bg-atmosphere px-3 pb-2 md:px-4">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2">
             <a
-              href="/investors/LoveJoy_Health_Investor_Deck_v6.pdf"
-              download="LoveJoy_Health_Investor_Deck_v6.pdf"
+              href="/investors/LoveJoy_Health_Investor_Deck.pdf"
+              download="LoveJoy_Health_Investor_Deck.pdf"
               className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-navy-deep"
             >
               Download investor deck PDF

@@ -4,12 +4,12 @@ import { buildPageMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 
-const ONE_PAGER_PDF = "/investors/LoveJoy_Health_Investor_One_Pager_v6.pdf";
+const ONE_PAGER_PDF = "/investors/LoveJoy_Health_Investor_One_Pager.pdf";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Investor One-Pager",
   description:
-    "LoveJoy Health Pre-Seed one-pager — behavioral health technology and care delivery infrastructure.",
+    "LoveJoy Health investor one-pager — behavioral health technology and care delivery infrastructure.",
   path: "/investors/one-pager",
 });
 
@@ -23,7 +23,7 @@ export default function InvestorOnePagerPage() {
         actions={
           <a
             href={ONE_PAGER_PDF}
-            download="LoveJoy_Health_Investor_One_Pager_v6.pdf"
+            download="LoveJoy_Health_Investor_One_Pager.pdf"
             className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition hover:bg-white"
           >
             Download one-pager PDF
@@ -49,7 +49,7 @@ export default function InvestorOnePagerPage() {
               href="/investors/pitch-deck"
               className="text-sm font-semibold text-navy hover:text-navy-deep"
             >
-              Open the 13-slide pitch deck →
+              Open the 18-slide pitch deck →
             </a>
           </p>
         </div>

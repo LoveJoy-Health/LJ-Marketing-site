@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 
-const DECK_PDF = "/investors/LoveJoy_Health_Investor_Deck_v6.pdf";
+const DECK_PDF = "/investors/LoveJoy_Health_Investor_Deck.pdf";
 
 type Slide = {
   kicker: string;
@@ -21,68 +21,93 @@ type Slide = {
 const slides: Slide[] = [
   {
     kicker: "LoveJoy Health",
-    title: "Behavioral health technology and care delivery infrastructure",
-    image: "/images/deck-slides/01-lovejoy-health.png",
+    title: "Mental health care doesn’t end when the appointment ends. Neither should the support.",
+    image: "/images/deck-slides/01-cover.png",
   },
   {
     kicker: "Problem",
-    title: "Behavioral health organizations lose patients between referral and ongoing care.",
+    title: "Getting people into mental health care is hard. Keeping them connected is just as important.",
     image: "/images/deck-slides/02-problem.png",
   },
   {
-    kicker: "Solution",
-    title: "One behavioral health infrastructure from access through outcomes.",
-    image: "/images/deck-slides/03-solution.png",
+    kicker: "Why Now",
+    title: "Mental health care is changing. Continuity and outcomes matter more than ever.",
+    image: "/images/deck-slides/03-why-now.png",
   },
   {
-    kicker: "Platform",
-    title: "Four connected products. One shared intelligence and data layer.",
-    image: "/images/deck-slides/04-platform.png",
+    kicker: "Solution",
+    title: "When someone starts falling out of care, LoveJoy helps bring them back.",
+    image: "/images/deck-slides/04-solution.png",
   },
   {
     kicker: "Product",
-    title: "Live products across the behavioral health care journey",
+    title: "One platform. Four connected experiences.",
     image: "/images/deck-slides/05-product.png",
   },
   {
-    kicker: "Customers",
-    title: "Organizations responsible for behavioral health access, engagement and outcomes.",
-    image: "/images/deck-slides/06-customers.png",
+    kicker: "Progress",
+    title: "We didn’t just plan the platform. We built it.",
+    image: "/images/deck-slides/06-progress.png",
+  },
+  {
+    kicker: "Readiness",
+    title: "Built for healthcare. Positioned to support the next generation of behavioral health delivery.",
+    image: "/images/deck-slides/07-readiness.png",
+  },
+  {
+    kicker: "Security",
+    title: "Trust and patient privacy are part of how we’re building LoveJoy.",
+    image: "/images/deck-slides/08-security.png",
+  },
+  {
+    kicker: "Distribution",
+    title: "We’re starting where trusted relationships can open doors: college athletics.",
+    image: "/images/deck-slides/09-distribution.png",
   },
   {
     kicker: "Business Model",
-    title: "Two complementary revenue streams",
-    image: "/images/deck-slides/07-business-model.png",
+    title: "Flexible pricing. Two complementary revenue engines.",
+    image: "/images/deck-slides/10-business-model.png",
   },
   {
-    kicker: "Market Opportunity",
-    title: "A focused initial market with significant expansion potential",
-    image: "/images/deck-slides/08-market.png",
+    kicker: "Value",
+    title: "Better care for patients. Better tools for providers. Better results for organizations.",
+    image: "/images/deck-slides/11-value.png",
+  },
+  {
+    kicker: "Institutional Economics",
+    title: "A scalable subscription model tied to the population we serve.",
+    image: "/images/deck-slides/12-institutional-economics.png",
+  },
+  {
+    kicker: "Revenue Engine",
+    title: "How LoveJoy turns institutional partnerships into recurring revenue.",
+    image: "/images/deck-slides/13-revenue-engine.png",
+  },
+  {
+    kicker: "Market",
+    title: "We’re starting with athletics. We’re building for the broader behavioral health market.",
+    image: "/images/deck-slides/14-market.png",
   },
   {
     kicker: "Competition",
-    title: "Existing solutions address parts of the behavioral health journey. LoveJoy connects the operating model.",
-    image: "/images/deck-slides/09-competition.png",
+    title: "EHRs document care. LoveJoy helps people stay connected to it.",
+    image: "/images/deck-slides/15-competition.png",
   },
   {
-    kicker: "Go-to-Market",
-    title: "Focused go-to-market driving adoption, outcomes and growth.",
-    image: "/images/deck-slides/10-gtm.png",
-  },
-  {
-    kicker: "Progress",
-    title: "Built, live and ready for the first paid organizational deployment",
-    image: "/images/deck-slides/11-progress.png",
+    kicker: "Built to Scale",
+    title: "Start focused. Prove the model. Expand.",
+    image: "/images/deck-slides/16-built-to-scale.png",
   },
   {
     kicker: "Team",
-    title: "Experienced team building behavioral health infrastructure and care delivery.",
-    image: "/images/deck-slides/12-team.png",
+    title: "Built by healthcare technology leaders. Supported by clinical, health plan, commercial, and sports expertise.",
+    image: "/images/deck-slides/17-team.png",
   },
   {
-    kicker: "The Raise",
-    title: "Raising $750K–$1M Pre-Seed",
-    image: "/images/deck-slides/13-the-raise.png",
+    kicker: "Next Milestones",
+    title: "We’ve built the foundation. Now we’re ready to prove the business.",
+    image: "/images/deck-slides/18-why-prosper.png",
   },
 ];
 
@@ -219,7 +244,7 @@ export function StoryDeck() {
       </button>
       <a
         href={DECK_PDF}
-        download="LoveJoy_Health_Investor_Deck_v6.pdf"
+        download="LoveJoy_Health_Investor_Deck.pdf"
         title="Download the investor deck PDF"
         className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition ${
           isFullscreen
