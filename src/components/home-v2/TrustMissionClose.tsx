@@ -18,12 +18,12 @@ export function TrustBand() {
           </li>
         ))}
       </ul>
-      <Link
-        href="/security-compliance"
+      <a
+        href={siteConfig.trustCenterUrl}
         className="type-button mt-8 inline-flex rounded-full border border-navy px-6 py-3 text-navy"
       >
         Visit the Trust Center
-      </Link>
+      </a>
     </V2Section>
   );
 }

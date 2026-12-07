@@ -7,6 +7,7 @@ export const siteConfig = {
     "LoveJoy Health is a digital front door for mental health—connecting people to providers, supportive communities, and tools for continuous care and better outcomes.",
   /** Canonical public site URL — used for metadataBase, sitemap, and JSON-LD. */
   url: "https://lovejoy.health",
+  trustCenterUrl: "https://trust.lovejoy.health/",
   address: "24 Greenway Plz, Houston, TX 77046",
   contactEmail: "business@lovejoy.health",
   contactPhone: "(832) 225-2424",
@@ -172,7 +173,7 @@ export const legalNav: readonly NavLink[] = [
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/notice-of-privacy-practices", label: "Notice of Privacy Practices" },
   { href: "/cookie-policy", label: "Cookie Policy" },
-  { href: "/security-compliance", label: "Trust Center" },
+  { href: siteConfig.trustCenterUrl, label: "Trust Center" },
   { href: "/security-compliance", label: "Security & Compliance" },
   { href: "/sms-consent", label: "SMS Messaging & Consent" },
 ] as const;
