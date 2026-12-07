@@ -9,6 +9,30 @@ const others = [
   { name: "D. Price", status: "Check-in done", tone: "green" as const },
 ];
 
+const MONTH_DAYS = 30;
+
+function dayNumber(label: string) {
+  return Number(label.replace(/\D/g, ""));
+}
+
+/** Where a calendar day sits on a 30-day track. Day 1 is the start, Day 30 is the end. */
+function dayPosition(day: number) {
+  return ((day - 1) / (MONTH_DAYS - 1)) * 100;
+}
+
+function nearestStep(day: number) {
+  let best = 0;
+  let bestDistance = Infinity;
+  journey.forEach((item, index) => {
+    const distance = Math.abs(dayNumber(item.day) - day);
+    if (distance < bestDistance) {
+      best = index;
+      bestDistance = distance;
+    }
+  });
+  return best;
+}
+
 export function PatientJourney() {
   const [step, setStep] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -51,7 +75,8 @@ export function PatientJourney() {
     };
   }, []);
 
-  const fill = (step / (journey.length - 1)) * 100;
+  const currentDay = dayNumber(current.day);
+  const fill = dayPosition(currentDay);
 
   return (
     <V2Section tone="mist">
@@ -74,59 +99,85 @@ export function PatientJourney() {
             ) : null}
           </div>
 
-          <div className="mt-4">
-            <div className="mb-2 flex gap-2 overflow-x-auto px-12 pb-1">
-              {journey.map((item, index) => (
-                <button
-                  key={item.day}
-                  type="button"
-                  aria-current={index === step ? "step" : undefined}
-                  onClick={() => go(index)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
-                    index === step ? "bg-white text-navy-deep" : "text-white/75"
-                  }`}
-                >
-                  {item.day}
-                </button>
-              ))}
+          <div className="mt-4 flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Previous day"
+              disabled={step === 0}
+              onClick={() => go(step - 1)}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-lg disabled:opacity-35"
+            >
+              ‹
+            </button>
+            <div className="min-w-0 flex-1">
+              <div className="relative mb-2 h-7">
+                {journey.map((item, index) => {
+                  const active = index === step;
+                  const align =
+                    index === 0
+                      ? "translateX(0)"
+                      : index === journey.length - 1
+                        ? "translateX(-100%)"
+                        : "translateX(-50%)";
+                  return (
+                    <button
+                      key={item.day}
+                      type="button"
+                      aria-current={active ? "step" : undefined}
+                      onClick={() => go(index)}
+                      className={`absolute top-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        active ? "z-10 bg-white text-navy-deep" : "text-white/75"
+                      }`}
+                      style={{
+                        left: `${dayPosition(dayNumber(item.day))}%`,
+                        transform: align,
+                      }}
+                    >
+                      {active ? item.day : dayNumber(item.day)}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="relative h-[22px]">
+                <div
+                  aria-hidden
+                  className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-white/20"
+                />
+                <div
+                  aria-hidden
+                  className="absolute left-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-gold"
+                  style={{ width: `${fill}%` }}
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-navy-deep bg-gold shadow-[0_0_0_6px_rgba(255,230,18,0.35)]"
+                  style={{ left: `${fill}%` }}
+                />
+                <label htmlFor="maria-month" className="sr-only">
+                  Maria&apos;s first month, currently {current.day}
+                </label>
+                <input
+                  id="maria-month"
+                  type="range"
+                  min={1}
+                  max={MONTH_DAYS}
+                  step={1}
+                  value={currentDay}
+                  aria-valuetext={current.day}
+                  onChange={(event) => go(nearestStep(Number(event.target.value)))}
+                  className="absolute inset-0 z-20 w-full cursor-pointer opacity-0"
+                />
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Previous day"
-                disabled={step === 0}
-                onClick={() => go(step - 1)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-lg disabled:opacity-35"
-              >
-                ‹
-              </button>
-              <label htmlFor="maria-month" className="sr-only">
-                Maria&apos;s first month, currently {current.day}
-              </label>
-              <input
-                id="maria-month"
-                type="range"
-                min={0}
-                max={journey.length - 1}
-                step={1}
-                value={step}
-                aria-valuetext={current.day}
-                onChange={(event) => go(Number(event.target.value))}
-                className="home-v2-range min-w-0 flex-1"
-                style={{
-                  background: `linear-gradient(to right, var(--gold) ${fill}%, rgba(255,255,255,0.22) ${fill}%)`,
-                }}
-              />
-              <button
-                type="button"
-                aria-label="Next day"
-                disabled={step === journey.length - 1}
-                onClick={() => go(step + 1)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-lg disabled:opacity-35"
-              >
-                ›
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-label="Next day"
+              disabled={step === journey.length - 1}
+              onClick={() => go(step + 1)}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-lg disabled:opacity-35"
+            >
+              ›
+            </button>
           </div>
           <p className="mt-3 text-sm text-white/75">
             Drag the slider or use the arrows to move through her month.

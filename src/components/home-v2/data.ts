@@ -98,19 +98,20 @@ export const platform = [
   {
     id: "patients",
     tab: "Patients",
-    title: "Your mental health, on your terms.",
-    body: "Find care, book visits, check in on your wellbeing and get everyday support in the LoveJoy app or on the web.",
+    title: "Mental health in your pocket.",
+    body: "Find care, start a visit any time, check in on your wellbeing, and join communities on The Porch, in the LoveJoy app or on the web.",
     chips: [
       "Provider discovery and booking",
-      "Virtual visits",
+      "24/7 virtual visits",
       "Assessments and mood tracking",
       "Care team messaging",
+      "Join mental health communities",
     ],
     rows: [
-      { tone: "blue", title: "Upcoming: Thursday 2:30", meta: "Video visit" },
+      { tone: "blue", title: "Virtual visit, any hour", meta: "24/7" },
       { tone: "yellow", title: "Daily mood check-in", meta: "1 minute" },
       { tone: "green", title: "Talk to Osiris", meta: "Any time" },
-      { tone: "blue", title: "Find a provider", meta: "Search" },
+      { tone: "purple", title: "The Porch", meta: "Join a community" },
     ] satisfies MockRow[],
   },
   {
