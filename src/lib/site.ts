@@ -172,6 +172,7 @@ export const legalNav: readonly NavLink[] = [
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/notice-of-privacy-practices", label: "Notice of Privacy Practices" },
   { href: "/cookie-policy", label: "Cookie Policy" },
+  { href: "/security-compliance", label: "Trust Center" },
   { href: "/security-compliance", label: "Security & Compliance" },
   { href: "/sms-consent", label: "SMS Messaging & Consent" },
 ] as const;

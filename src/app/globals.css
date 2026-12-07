@@ -49,6 +49,22 @@
     background: color-mix(in srgb, var(--gold) 55%, white);
     color: var(--navy-deep);
   }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="link"],
+  [role="menuitem"],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 @layer utilities {
@@ -196,27 +212,10 @@
     background-size: 28px 28px, 42px 42px;
   }
 
-  /* Inset navy card — all four corners heavily rounded */
-  .hero-shell {
-    border-radius: 2rem;
-  }
-
-  @media (min-width: 768px) {
-    .hero-shell {
-      border-radius: 2.75rem;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .hero-shell {
-      border-radius: 3.25rem;
-    }
-  }
-
-  /* Navy heroes: square top so hero meets overlay header flush; keep bottom radius */
+  /* Navy heroes sit flush under the header, square on every edge */
+  .hero-shell,
   .hero-shell-flush-top {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+    border-radius: 0;
   }
 
   /*
@@ -709,5 +708,70 @@
   @page {
     size: landscape;
     margin: 0.4in;
+  }
+}
+
+/* Homepage v2 interactions. Kept off the live hero. */
+.home-v2-body :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.home-v2-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.home-v2-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.home-v2-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border: 2px solid var(--navy-deep);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(255, 230, 18, 0.35);
+}
+
+.home-v2-range::-moz-range-track {
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.home-v2-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--navy-deep);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(255, 230, 18, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-v2-swap {
+    animation: home-v2-swap 200ms ease;
+  }
+}
+
+@keyframes home-v2-swap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

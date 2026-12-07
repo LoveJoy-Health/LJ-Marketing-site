@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
         destination: "/about/contact",
         permanent: true,
       },
+      {
+        source: "/home-v2",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/home-v2/",
+        destination: "/",
+        permanent: true,
+      },
       // Team page is unpublished for now — restore /about/team in nav + sitemap and drop these.
       {
         source: "/about/team",

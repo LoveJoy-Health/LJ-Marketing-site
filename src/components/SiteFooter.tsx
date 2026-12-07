@@ -202,7 +202,7 @@ export function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-2.5">
             {legalNav.map((item) => (
-              <li key={item.href}>
+              <li key={`${item.href}-${item.label}`}>
                 <Link
                   href={item.href}
                   className="text-sm text-white/80 transition hover:text-white"
