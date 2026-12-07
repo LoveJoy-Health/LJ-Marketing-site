@@ -7,6 +7,7 @@ const notifications: {
   title: string;
   detail: string;
   time: string;
+  href: string;
   delayClass: string;
   accent?: string;
   iconClass?: string;
@@ -17,6 +18,7 @@ const notifications: {
     title: "Care Team",
     detail: "New message from your navigator",
     time: "2m",
+    href: "#care-team",
     accent: "bg-gold",
     iconClass: "text-navy-deep",
     delayClass: "animate-float",
@@ -26,6 +28,7 @@ const notifications: {
     title: "Osiris",
     detail: "Talk it through, any time",
     time: "Now",
+    href: "#osiris",
     delayClass: "animate-float-delayed",
     image: "/images/osiris-planet.png",
   },
@@ -33,6 +36,7 @@ const notifications: {
     title: "Therapy Session",
     detail: "Tomorrow · 10:00 AM",
     time: "1h",
+    href: "#visits",
     accent: "bg-emerald-400",
     iconClass: "text-navy-deep",
     delayClass: "animate-float",
@@ -42,6 +46,7 @@ const notifications: {
     title: "The Porch",
     detail: "A community where you belong",
     time: "3h",
+    href: "#the-porch",
     delayClass: "animate-float-delayed",
     image: "/images/porch-icon.png",
   },
@@ -118,18 +123,15 @@ export function HomeHero() {
                 </div>
               </div>
 
-              <div
-                className="animate-soft-rise delay-200 relative mx-auto min-h-[16rem] w-full max-w-md md:min-h-[20rem] md:max-w-none lg:min-h-[22rem]"
-                role="img"
-                aria-label="Young man outdoors holding a phone, looking upward with hope"
-              >
+              <div className="animate-soft-rise delay-200 relative mx-auto min-h-[16rem] w-full max-w-md md:min-h-[20rem] md:max-w-none lg:min-h-[22rem]">
                 <div className="pointer-events-none absolute inset-y-2 right-0 flex w-[11.5rem] flex-col justify-center gap-2 sm:w-56 md:inset-y-4 md:-right-1 lg:-right-2">
                   {notifications.map((note, index) => {
                     const Icon = note.Icon;
                     return (
-                      <div
+                      <a
                         key={note.title}
-                        className={`${note.delayClass} rounded-2xl border border-white/15 bg-navy-deep/75 p-2.5 shadow-lg backdrop-blur-md sm:p-3 ${
+                        href={note.href}
+                        className={`${note.delayClass} pointer-events-auto rounded-2xl border border-white/15 bg-navy-deep/75 p-2.5 shadow-lg backdrop-blur-md transition hover:border-white/40 hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-3 ${
                           index > 2 ? "hidden sm:block" : ""
                         }`}
                       >
@@ -167,7 +169,7 @@ export function HomeHero() {
                             </p>
                           </div>
                         </div>
-                      </div>
+                      </a>
                     );
                   })}
                 </div>

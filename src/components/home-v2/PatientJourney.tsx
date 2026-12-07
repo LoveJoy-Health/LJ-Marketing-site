@@ -79,7 +79,7 @@ export function PatientJourney() {
   const fill = dayPosition(currentDay);
 
   return (
-    <V2Section tone="mist">
+    <V2Section id="care-team" tone="mist">
       <h2 className="type-section text-navy-deep">
         One person&apos;s first month. A whole team behind her.
       </h2>

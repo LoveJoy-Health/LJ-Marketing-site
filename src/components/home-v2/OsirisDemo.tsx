@@ -31,7 +31,7 @@ export function OsirisDemo() {
   const privacy = shown && picked ? picked.privacy : defaultPrivacy;
 
   return (
-    <V2Section tone="mist">
+    <V2Section id="osiris" tone="mist">
       <div className="grid items-start gap-10 min-[860px]:grid-cols-2">
         <div>
           <Image

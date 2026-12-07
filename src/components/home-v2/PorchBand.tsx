@@ -32,7 +32,7 @@ const portraits = [
 
 export function PorchBand() {
   return (
-    <V2Section>
+    <V2Section id="the-porch">
       <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#f4f8ff_0%,#eaf2ff_48%,#fff9e8_100%)] px-6 py-10 md:px-10 md:py-14">
         <div
           aria-hidden

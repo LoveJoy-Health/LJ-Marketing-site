@@ -18,7 +18,7 @@ export function PlatformExplorer() {
   }
 
   return (
-    <V2Section>
+    <V2Section id="visits">
       <h2 className="type-section text-navy-deep">
         One connected platform. Four experiences.
       </h2>
