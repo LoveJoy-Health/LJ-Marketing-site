@@ -82,7 +82,7 @@ export function Screenings() {
         <div>
           <h2 className="type-section text-navy-deep">Clinical assessments.</h2>
           <p className="mt-3 font-display text-2xl text-navy md:text-3xl">
-            Better understanding. More informed care.
+            Measure what matters in mental healthcare.
           </p>
           <p className="type-body mt-5 text-navy">
             Bring clinical insight into every stage of mental healthcare.
