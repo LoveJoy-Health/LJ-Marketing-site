@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Cursor and some browsers open the dev server as 127.0.0.1.
+  // Without this, Next blocks the client scripts and homepage tabs do nothing.
+  allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
     return [
       {

@@ -37,10 +37,11 @@ export function OrganizationSelector() {
   return (
     <V2Section>
       <h2 className="type-section max-w-3xl text-navy-deep">
-        Made for the teams responsible for people&apos;s mental health.
+        Transform how your organization supports mental health.
       </h2>
-      <p className="type-body mt-4 max-w-2xl text-navy">
-        Choose your organization to see what LoveJoy looks like from where you sit.
+      <p className="type-body mt-4 max-w-3xl text-navy">
+        Comprehensive behavioral healthcare solutions designed around the needs
+        of your organization and the people you serve.
       </p>
       <div
         role="tablist"
@@ -119,9 +120,6 @@ export function OrganizationSelector() {
               )}
             </div>
           </div>
-          <p className="mt-6 text-xs text-white/65">
-            Illustrative views and sample data.
-          </p>
         </Stage>
       </div>
     </V2Section>

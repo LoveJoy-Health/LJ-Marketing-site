@@ -20,11 +20,13 @@ export function PlatformExplorer() {
   return (
     <V2Section id="visits">
       <h2 className="type-section text-navy-deep">
-        One connected platform. Four experiences.
+        Bringing the full spectrum of mental healthcare together.
       </h2>
-      <p className="type-body mt-4 max-w-2xl text-navy">
-        Software built for each person involved in care, working from the same
-        picture.
+      <p className="type-body mt-4 max-w-3xl text-navy">
+        Purpose-built technology for accessing, delivering, coordinating and
+        managing mental healthcare. One connected platform supporting
+        individuals, healthcare professionals and the organizations that serve
+        them.
       </p>
 
       <div className="mt-10 grid gap-6 min-[860px]:grid-cols-[240px_minmax(0,1fr)]">
@@ -98,10 +100,6 @@ export function PlatformExplorer() {
           </div>
         </div>
       </div>
-      <p className="mt-4 text-xs text-muted">
-        Illustrative interfaces and sample data. Sharing of information follows
-        consent, authorization and privacy requirements.
-      </p>
     </V2Section>
   );
 }

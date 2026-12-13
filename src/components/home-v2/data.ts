@@ -98,14 +98,15 @@ export const platform = [
   {
     id: "patients",
     tab: "Patients",
-    title: "Mental health in your pocket.",
-    body: "Find care, start a visit any time, check in on your wellbeing, and join communities on The Porch, in the LoveJoy app or on the web.",
+    title: "Better access to care. More support for everyday life.",
+    body: "Access professional mental healthcare, understand your wellbeing and find meaningful support through one connected experience.",
     chips: [
       "Provider discovery and booking",
       "24/7 virtual visits",
-      "Assessments and mood tracking",
+      "Clinical assessments and mood tracking",
+      "AI-powered wellbeing support",
       "Care team messaging",
-      "Join mental health communities",
+      "Mental health communities",
     ],
     rows: [
       { tone: "blue", title: "Virtual visit, any hour", meta: "24/7" },
@@ -117,9 +118,15 @@ export const platform = [
   {
     id: "providers",
     tab: "Providers",
-    title: "Care and practice, in one place.",
-    body: "Scheduling, video visits, documentation and assessments, on the web and on your phone, so you can spend more time with patients.",
-    chips: ["Scheduling", "Telehealth", "Documentation", "Patient messaging"],
+    title: "Deliver exceptional care with the tools you deserve.",
+    body: "A comprehensive clinical workspace designed to simplify practice management, support informed clinical decisions and strengthen patient relationships.",
+    chips: [
+      "Practice and appointment management",
+      "Virtual care and secure messaging",
+      "Clinical documentation",
+      "Assessments and progress tracking",
+      "Dedicated web and mobile experiences",
+    ],
     rows: [
       { tone: "blue", title: "Today: 4 visits", meta: "Schedule" },
       { tone: "amber", title: "Maria L. missed last visit", meta: "Since last visit" },
@@ -130,13 +137,14 @@ export const platform = [
   {
     id: "navigators",
     tab: "Care navigators",
-    title: "Because finding care is only the beginning.",
-    body: "The Navigator Workbench helps teams spot barriers, reach out and keep every referral moving, whether the navigators are yours or ours.",
+    title: "Turn access to care into continuity of care.",
+    body: "Give your care teams the tools to manage referrals, recognize disengagement and coordinate meaningful outreach throughout the care journey.",
     chips: [
-      "Identify barriers",
-      "Coordinate next steps",
-      "Maintain engagement",
-      "Stay with each referral",
+      "Closed-loop referral management",
+      "Prioritized patient outreach",
+      "Engagement monitoring",
+      "Appointment coordination",
+      "Follow-up and re-engagement",
     ],
     rows: [
       { tone: "blue", title: "New referral", meta: "Initial outreach needed" },
@@ -148,13 +156,14 @@ export const platform = [
   {
     id: "organizations",
     tab: "Organizations",
-    title: "See your program, not just your appointments.",
-    body: "Understand referrals, engagement, assessment completion and program activity, with the privacy and authorization controls your population needs.",
+    title: "Build more effective behavioral health programs.",
+    body: "Bring care access, patient engagement, clinical measurement and operational insights together to better understand and support the populations you serve.",
     chips: [
-      "Referral activity",
-      "Engagement",
-      "Program reporting",
-      "Community management",
+      "Population-level insights",
+      "Referral tracking and coordination",
+      "Program management",
+      "Clinical outcomes measurement",
+      "Engagement and operational reporting",
     ],
     funnel: [
       { label: "Referred", width: 100 },
@@ -166,6 +175,7 @@ export const platform = [
 
 export type JourneyStep = {
   day: string;
+  headline: string;
   phoneText: string;
   phoneButtons: readonly string[];
   tone: StatusTone;
@@ -179,6 +189,7 @@ export type JourneyStep = {
 export const journey: JourneyStep[] = [
   {
     day: "Day 1",
+    headline: "Connecting Maria to care",
     phoneText:
       "Hi Maria. Dr. Lee referred you to LoveJoy. Pick a time that works for you.",
     phoneButtons: ["See open times"],
@@ -192,6 +203,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 3",
+    headline: "Making access easier",
     phoneText:
       "You're booked: Thursday, 2:30, by video. We'll remind you the day before.",
     phoneButtons: ["Add to calendar"],
@@ -204,6 +216,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 9",
+    headline: "Recognizing a gap in care",
     phoneText: "We missed you today. No stress. Want to pick a new time?",
     phoneButtons: ["Pick a new time", "Talk to my navigator"],
     tone: "amber",
@@ -216,6 +229,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 10",
+    headline: "Helping her reconnect",
     phoneText:
       "Hi Maria, it's Tasha from your care team. Is getting there the problem? I can set up a ride.",
     phoneButtons: ["Yes, I need a ride"],
@@ -229,6 +243,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 12",
+    headline: "Delivering more informed care",
     phoneText: "All set. Monday at 10:00. A ride is booked, and we'll remind you.",
     phoneButtons: ["Add to calendar"],
     tone: "green",
@@ -241,6 +256,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 14",
+    headline: "Supporting everyday wellbeing",
     phoneText:
       "Rough week? I'm here. Want to talk it through, or do a quick check-in?",
     phoneButtons: ["Talk to Osiris", "Quick check-in"],
@@ -254,6 +270,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 21",
+    headline: "Finding connection and community",
     phoneText:
       "New in The Porch: a circle where people share what helped them get through a hard week.",
     phoneButtons: ["Join the circle"],
@@ -267,6 +284,7 @@ export const journey: JourneyStep[] = [
   },
   {
     day: "Day 30",
+    headline: "Building continuity of care",
     phoneText:
       "One month in. Your visits, check-ins and progress are all in one place.",
     phoneButtons: ["See my progress"],
@@ -384,7 +402,8 @@ export const portals = [
   {
     id: "patients",
     title: "Patients",
-    body: "Web portal and mobile app for care, wellbeing and community.",
+    headline: "Your mental health, wherever you are.",
+    body: "Professional care, everyday wellbeing and community at your fingertips.",
     image: "/images/deck-patient-app.png",
     imageAlt: "LoveJoy patient app showing the Assessment Center",
     frame: "phone" as const,
@@ -398,7 +417,8 @@ export const portals = [
   {
     id: "providers",
     title: "Providers",
-    body: "Web portal and mobile app to manage your practice on the go.",
+    headline: "Your practice, wherever you work.",
+    body: "Clinical tools, patient management and virtual care in one connected workspace.",
     image: "/images/provider-app.png",
     imageAlt: "LoveJoy provider app showing a patient's mood",
     frame: "phone" as const,
@@ -412,7 +432,8 @@ export const portals = [
   {
     id: "navigators",
     title: "Care navigators",
-    body: "A web portal for referrals, outreach and follow-up.",
+    headline: "Care coordination, simplified.",
+    body: "Manage referrals, prioritize outreach and support continuity of care.",
     image: "/images/deck-navigator.png",
     imageAlt: "LoveJoy navigator portal showing today's work",
     frame: "web" as const,
@@ -424,7 +445,8 @@ export const portals = [
   {
     id: "organizations",
     title: "Organizations",
-    body: "A web portal for program activity, engagement and reporting.",
+    headline: "Your behavioral health programs, connected.",
+    body: "Understand engagement, manage programs and monitor progress.",
     image: "/images/deck-organization.png",
     imageAlt: "LoveJoy organization portal showing a clinic overview",
     frame: "web" as const,
@@ -452,11 +474,11 @@ export const organizations: {
   {
     id: "systems",
     pill: "Health systems and clinics",
-    title: "Extend behavioral healthcare beyond the visit.",
+    title: "Extend the reach and continuity of behavioral healthcare.",
     bullets: [
-      "Track referrals from sent to attended",
-      "Keep patients connected between visits",
-      "Measure outcomes over time",
+      "Improve access through connected referral pathways",
+      "Support patients beyond clinical appointments",
+      "Measure engagement and clinical progress",
     ],
     cta: "Request a demo",
     href: "/about/contact",
@@ -473,11 +495,11 @@ export const organizations: {
   {
     id: "campus",
     pill: "Universities and athletics",
-    title: "Support student wellbeing, on and off the field.",
+    title: "Build a healthier, more supported campus.",
     bullets: [
-      "Easy, private access to care",
-      "Campus communities in The Porch",
-      "Program-level insight within privacy rules",
+      "Extend mental health support beyond the counseling center",
+      "Support student and student-athlete wellbeing",
+      "Understand engagement across your campus community",
     ],
     cta: "Explore campus solutions",
     href: "/about/contact",
@@ -493,11 +515,11 @@ export const organizations: {
   {
     id: "plans",
     pill: "Health plans",
-    title: "Help members get from referral to first visit.",
+    title: "Connect more members to meaningful behavioral healthcare.",
     bullets: [
-      "Support member engagement",
-      "Coordinate care and follow-up",
-      "Report on quality measures",
+      "Support access and continuity of care",
+      "Coordinate referrals and member engagement",
+      "Measure behavioral health needs and progress",
     ],
     cta: "Discuss a partnership",
     href: "/about/contact",
@@ -513,11 +535,11 @@ export const organizations: {
   {
     id: "gov",
     pill: "Government and public health",
-    title: "Connected behavioral health for the populations you serve.",
+    title: "Strengthen behavioral healthcare across communities.",
     bullets: [
-      "Reach people in your programs",
-      "Navigation and follow-up for each person",
-      "Reporting built for public programs",
+      "Support accessible community-based care",
+      "Coordinate services and referral pathways",
+      "Monitor program engagement and outcomes",
     ],
     cta: "Talk to our team",
     href: "/about/contact",
@@ -533,11 +555,11 @@ export const organizations: {
   {
     id: "community",
     pill: "Community organizations",
-    title: "Connect your community to care.",
+    title: "Bring mental healthcare closer to the communities you serve.",
     bullets: [
-      "Link people to providers and local resources",
-      "See whether the connection happened",
-      "Give your community a place in The Porch",
+      "Connect individuals with professional care",
+      "Build meaningful community support",
+      "Understand referral progress and engagement",
     ],
     cta: "Partner with us",
     href: "/about/contact",
@@ -553,11 +575,11 @@ export const organizations: {
   {
     id: "employers",
     pill: "Employers",
-    title: "Support workforce wellbeing.",
+    title: "Make mental wellbeing part of a healthier workplace.",
     bullets: [
-      "Accessible care and everyday support",
-      "Combined, anonymous reporting",
-      "Osiris and community between visits",
+      "Provide access to professional mental healthcare",
+      "Support everyday wellbeing and human connection",
+      "Understand aggregate program engagement",
     ],
     cta: "Learn more",
     href: "/about/contact",
@@ -575,19 +597,23 @@ export const organizations: {
 
 export const trustColumns = [
   {
-    title: "Clinical leadership",
-    body: "Guided by licensed behavioral health expertise.",
+    id: "cms",
+    title: "CMS ACCESS Model",
+    body: "Behavioral Health Track participant",
   },
   {
-    title: "CMS ACCESS",
-    body: "Behavioral Health Track participant.",
+    id: "medicare",
+    title: "Medicare",
+    body: "Enrolled organization",
   },
   {
-    title: "Responsible AI",
-    body: "Intelligent technology designed to complement human care.",
+    id: "medicaid",
+    title: "Texas Medicaid",
+    body: "Enrolled organization",
   },
   {
-    title: "Privacy and security",
-    body: "A structured approach to protecting information. Details live in our Trust Center.",
+    id: "hipaa",
+    title: "HIPAA",
+    body: "Privacy and security safeguards",
   },
 ] as const;

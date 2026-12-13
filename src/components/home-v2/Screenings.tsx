@@ -82,16 +82,17 @@ export function Screenings() {
         <div>
           <h2 className="type-section text-navy-deep">Clinical assessments.</h2>
           <p className="mt-3 font-display text-2xl text-navy md:text-3xl">
-            A clearer picture of mental health.
+            Better understanding. More informed care.
           </p>
           <p className="type-body mt-5 text-navy">
-            Go beyond the appointment with validated clinical assessments, mood
-            check-ins, and social needs screenings. LoveJoy helps care teams
-            understand individual needs, track progress over time, and make more
-            informed care decisions.
+            Bring clinical insight into every stage of mental healthcare.
+            LoveJoy combines validated assessments, wellbeing check-ins and
+            social needs screenings to help care teams identify individual
+            needs, monitor progress and support more informed clinical
+            decisions.
           </p>
           <p className="mt-6 text-sm font-semibold text-navy">
-            Explore our clinical assessments.
+            Explore our clinical assessments →
           </p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Screenings">
             {screenings.map((item) => {

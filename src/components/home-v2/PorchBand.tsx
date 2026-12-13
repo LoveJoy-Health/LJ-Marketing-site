@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, Heart, Home, MessageCircle, Sprout, Users } from "lucide-react";
+import { BookOpen, Home, MessageCircle, Users } from "lucide-react";
 import { V2Section } from "@/components/home-v2/ui";
 
 const phoneTabs = [
@@ -8,12 +8,6 @@ const phoneTabs = [
   { label: "Circles", Icon: Users, active: true },
   { label: "Messages", Icon: MessageCircle },
   { label: "Resources", Icon: BookOpen },
-] as const;
-
-const features = [
-  { label: "Meaningful conversations", Icon: Users },
-  { label: "Peer support", Icon: Heart },
-  { label: "Shared growth", Icon: Sprout },
 ] as const;
 
 const circles = [
@@ -60,22 +54,16 @@ export function PorchBand() {
               </div>
             </div>
             <h2 className="type-section mt-6 max-w-xl text-navy-deep">
-              A community for real connection and support.
+              The power of human connection.
             </h2>
             <p className="type-body mt-5 max-w-xl text-navy">
-              A moderated community where people come together to share
-              experiences, find encouragement, and feel less alone.
+              Mental wellbeing is strengthened by connection, belonging and
+              shared experiences. The Porch brings people together through
+              moderated communities, meaningful conversations and peer support.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-4">
-              {features.map(({ label, Icon }) => (
-                <li key={label} className="flex items-center gap-2 text-sm font-medium text-navy">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white text-navy shadow-sm">
-                    <Icon aria-hidden className="h-4 w-4" strokeWidth={2} />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 font-display text-lg text-navy">
+              Find your community. Share your experiences. Grow together.
+            </p>
             <Link
               href="/the-porch"
               className="type-button mt-8 inline-flex rounded-full bg-navy px-6 py-3 text-white"

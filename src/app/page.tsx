@@ -24,6 +24,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <div className="home-v2-body">
+        <TrustBand />
         <MonthInLife />
         <PlatformExplorer />
         <PatientJourney />
@@ -32,7 +33,6 @@ export default function HomePage() {
         <OsirisDemo />
         <PorchBand />
         <Portals />
-        <TrustBand />
         <MissionClose />
       </div>
     </>

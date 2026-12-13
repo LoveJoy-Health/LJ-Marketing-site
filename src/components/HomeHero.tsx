@@ -95,16 +95,17 @@ export function HomeHero() {
                   <em className="type-emphasis text-gold">you.</em>
                 </h1>
                 <p className="animate-fade-up delay-200 mt-4 max-w-lg type-body text-white/75">
-                  LoveJoy connects patients, providers, care teams, and
-                  organizations through intelligent technology, making mental
-                  healthcare easier to access, better coordinated, and more human.
+                  Comprehensive mental healthcare for individuals, providers,
+                  care teams and organizations. Bringing professional care,
+                  everyday wellbeing, intelligent technology and community
+                  together in one connected platform.
                 </p>
                 <div className="animate-fade-up delay-300 mt-6 flex flex-wrap gap-3">
                   <a
                     href={siteConfig.findProviderUrl}
                     className="type-button rounded-full bg-gold px-6 py-3 text-navy-deep transition hover:brightness-105"
                   >
-                    Find a Provider →
+                    Find Care
                   </a>
                   <Link
                     href="/for-providers"
@@ -124,7 +125,7 @@ export function HomeHero() {
               </div>
 
               <div className="animate-soft-rise delay-200 relative mx-auto min-h-[16rem] w-full max-w-md md:min-h-[20rem] md:max-w-none lg:min-h-[22rem]">
-                <div className="pointer-events-none absolute inset-y-2 right-0 flex w-[11.5rem] flex-col justify-center gap-2 sm:w-56 md:inset-y-4 md:-right-1 lg:-right-2">
+                <div className="pointer-events-none absolute inset-y-2 right-0 flex w-[17rem] flex-col justify-center gap-2 sm:w-[18rem] md:inset-y-4 md:-right-1 lg:-right-2">
                   {notifications.map((note, index) => {
                     const Icon = note.Icon;
                     return (
@@ -157,14 +158,14 @@ export function HomeHero() {
                           ) : null}
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline justify-between gap-2">
-                              <p className="truncate text-xs font-semibold text-white">
+                              <p className="min-w-0 text-xs font-semibold leading-snug text-white">
                                 {note.title}
                               </p>
                               <span className="shrink-0 text-[10px] text-white/45">
                                 {note.time}
                               </span>
                             </div>
-                            <p className="mt-0.5 truncate text-[11px] text-white/65">
+                            <p className="mt-0.5 text-[11px] leading-snug text-white/65">
                               {note.detail}
                             </p>
                           </div>

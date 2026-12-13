@@ -31,10 +31,12 @@ export function Portals() {
   return (
     <V2Section tone="mist">
       <h2 className="type-section text-navy-deep">
-        Connected care. Wherever life takes you.
+        Mental healthcare without boundaries.
       </h2>
-      <p className="type-body mt-4 max-w-2xl text-navy">
-        Every role gets its own portal. Patients and providers get mobile apps too.
+      <p className="type-body mt-4 max-w-3xl text-navy">
+        Dedicated digital experiences for every part of care. Access professional
+        support, deliver clinical services, coordinate care and manage behavioral
+        health programs through LoveJoy&apos;s connected web and mobile platforms.
       </p>
 
       <div
@@ -85,7 +87,7 @@ export function Portals() {
         className="home-v2-swap mt-6 grid items-center gap-8 rounded-[1.75rem] border border-border bg-white p-6 md:p-8 min-[860px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
       >
         <div>
-          <h3 className="type-card text-navy-deep">{current.title}</h3>
+          <h3 className="type-card text-navy-deep">{current.headline}</h3>
           <p className="type-body mt-3 text-navy">{current.body}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a

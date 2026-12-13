@@ -16,13 +16,13 @@ export function MonthInLife() {
       <div className="grid items-start gap-10 min-[860px]:grid-cols-2">
         <div>
           <h2 className="type-section text-navy-deep">
-            Life happens between appointments
+            Mental health is everyday. Care should be too.
           </h2>
           <p className="type-body mt-5 text-navy">
-            Mental health is shaped by your relationships, your surroundings and
-            the moments in between. Yet the systems built to support us rarely
-            talk to each other. LoveJoy connects professional care with everyday
-            support, so people and care teams can see how things are going.
+            Mental wellbeing extends far beyond clinical appointments. LoveJoy
+            combines professional care, everyday wellbeing tools and ongoing
+            human support to help people stay connected to their mental health,
+            wherever they are in their care journey.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export function MonthInLife() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-muted">Tap a day. Illustrative.</p>
+          <p className="mt-4 text-xs text-muted">Tap a day.</p>
         </div>
       </div>
     </V2Section>

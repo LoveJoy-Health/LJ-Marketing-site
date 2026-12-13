@@ -81,12 +81,18 @@ export function PatientJourney() {
   return (
     <V2Section id="care-team" tone="mist">
       <h2 className="type-section text-navy-deep">
-        One person&apos;s first month. A whole team behind her.
+        Better-connected care makes a difference.
       </h2>
       <p className="type-body mt-4 max-w-3xl text-navy">
-        Getting referred isn&apos;t the same as getting care. Visits get missed,
-        rides fall through, and a hard week can turn into silence. Drag through
-        Maria&apos;s first month to see how LoveJoy helps her team follow up.
+        From the first referral to ongoing clinical care and everyday
+        wellbeing, discover how LoveJoy brings people, healthcare professionals
+        and technology together to support a more connected care experience.
+      </p>
+      <h3 className="type-heading mt-8 text-navy-deep">
+        Meet Maria. One person. A whole team behind her.
+      </h3>
+      <p className="type-body mt-3 max-w-3xl text-navy">
+        Explore her first month with LoveJoy.
       </p>
 
       <div ref={stageRef} className="mt-10">
@@ -258,13 +264,14 @@ export function PatientJourney() {
             </div>
           </div>
 
-          <p className="mt-8 min-h-24 max-w-3xl text-xl font-light leading-snug text-white/90 md:min-h-20">
+          <p className="mt-8 font-display text-2xl text-white">{current.headline}</p>
+          <p className="mt-3 min-h-24 max-w-3xl text-xl font-light leading-snug text-white/90 md:min-h-20">
             {current.caption}
           </p>
-          <p className="mt-4 text-xs text-white/65">
-            Fictional patient and illustrative screens.
-          </p>
         </Stage>
+        <p className="type-body mt-8 max-w-3xl text-navy">
+          Every connection matters. From the first step to ongoing support.
+        </p>
       </div>
     </V2Section>
   );
