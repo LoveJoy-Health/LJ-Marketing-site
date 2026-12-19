@@ -26,6 +26,12 @@ const trustLogos: Record<
     height: 55,
     className: "h-10 w-auto shrink-0",
   },
+  seedspot: {
+    src: "/images/seed-spot-logo.png",
+    width: 178,
+    height: 30,
+    className: "h-4 w-auto shrink-0",
+  },
   hipaa: {
     src: "/images/hipaa-logo.png",
     width: 932,
@@ -44,13 +50,13 @@ export function TrustBand() {
         <h2 className="text-center font-display text-[1.65rem] leading-tight text-navy-deep md:text-[1.85rem] xl:text-[2rem] xl:whitespace-nowrap">
           Built for healthcare. Designed around trust.
         </h2>
-        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:mt-6 md:gap-x-8 xl:grid-cols-4 xl:gap-0">
+        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:mt-6 md:gap-x-8 xl:grid-cols-5 xl:gap-0">
           {trustColumns.map((column) => {
             const logo = trustLogos[column.id];
             return (
               <li
                 key={column.id}
-                className="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-center sm:gap-3 sm:text-left xl:justify-center xl:px-5 xl:[&:not(:first-child)]:border-l xl:[&:not(:first-child)]:border-navy/15"
+                className="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-center sm:gap-3 sm:text-left xl:justify-center xl:px-3 xl:[&:not(:first-child)]:border-l xl:[&:not(:first-child)]:border-navy/15"
               >
                 {/* Logo files are served unchanged so the marks keep their colors and proportions. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}

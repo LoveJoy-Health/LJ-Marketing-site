@@ -602,6 +602,11 @@ export const trustColumns = [
     body: "Behavioral Health Track participant",
   },
   {
+    id: "seedspot",
+    title: "SEED SPOT",
+    body: "Impact Accelerator participant",
+  },
+  {
     id: "medicare",
     title: "Medicare",
     body: "Enrolled organization",
