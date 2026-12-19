@@ -47,10 +47,7 @@ export function TrustBand() {
       className="border-b border-navy/10 bg-white px-3 pt-12 pb-6 md:px-4 md:pt-11 md:pb-7"
     >
       <div className="site-container">
-        <h2 className="text-center font-display text-[1.65rem] leading-tight text-navy-deep md:text-[1.85rem] xl:text-[2rem] xl:whitespace-nowrap">
-          Built for healthcare. Designed around trust.
-        </h2>
-        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:mt-6 md:gap-x-8 xl:grid-cols-5 xl:gap-0">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-5 md:gap-x-8 xl:grid-cols-5 xl:gap-0">
           {trustColumns.map((column) => {
             const logo = trustLogos[column.id];
             return (
