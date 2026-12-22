@@ -15,7 +15,13 @@ type SolutionRouteProps = {
 
 export function generateStaticParams() {
   return solutionPages
-    .filter((page) => page.slug !== "universities" && page.slug !== "rural-health")
+    .filter(
+      (page) =>
+        page.slug !== "universities" &&
+        page.slug !== "rural-health" &&
+        page.slug !== "community-health" &&
+        page.slug !== "government",
+    )
     .map((page) => ({ slug: page.slug }));
 }
 
