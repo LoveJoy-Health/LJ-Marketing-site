@@ -7,8 +7,12 @@ import {
   GraduationCap,
   HeartHandshake,
   Landmark,
+  MessageCircle,
+  Mic,
+  PhoneOff,
   Shield,
   Users,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -23,36 +27,62 @@ const audiences: { label: string; Icon: LucideIcon }[] = [
   { label: "University Leadership", Icon: Landmark },
 ];
 
-const capabilities = [
+const advantageGroups: {
+  title: string;
+  Icon: LucideIcon;
+  items: { title: string; body: string }[];
+}[] = [
   {
-    title: "Meet with a clinician online",
-    body: "Students can see a behavioral health professional from their phone or computer, giving them another way to get care beyond the next campus opening.",
+    title: "Get students into care",
+    Icon: HeartHandshake,
+    items: [
+      {
+        title: "Meet with a clinician online",
+        body: "Students can see a behavioral health professional from their phone or computer.",
+      },
+      {
+        title: "Spot concerns earlier",
+        body: "Screenings and mood check-ins show when a student may need support.",
+      },
+      {
+        title: "Get students to the right help",
+        body: "A care navigator follows referrals and follow-up so students are less likely to stall.",
+      },
+    ],
   },
   {
-    title: "Spot concerns earlier",
-    body: "Evidence-based screenings and quick mood check-ins help students understand how they are doing and help care teams notice when someone may need support.",
+    title: "Support them between visits",
+    Icon: Users,
+    items: [
+      {
+        title: "Message the care team",
+        body: "Students can ask a question or share an update before the next appointment.",
+      },
+      {
+        title: "Talk it through with Osiris",
+        body: "A private AI companion for reflection, check-ins, and a next step. Osiris does not replace a clinician.",
+      },
+      {
+        title: "Find community on The Porch",
+        body: "A peer space where students can connect with others who understand campus life.",
+      },
+    ],
   },
   {
-    title: "Get students to the right help",
-    body: "A care navigator helps with referrals, outreach, and follow-up, so students are less likely to stall after the first handoff.",
+    title: "See whether it is working",
+    Icon: BarChart3,
+    items: [
+      {
+        title: "Review engagement and outcomes",
+        body: "Authorized campus teams can see whether the program is reaching students.",
+      },
+      {
+        title: "Know where follow-up is needed",
+        body: "Leadership can spot gaps without opening individual student clinical records.",
+      },
+    ],
   },
-  {
-    title: "Message the care team between visits",
-    body: "Students can reach their care team with a question or update, instead of holding it until the next appointment.",
-  },
-  {
-    title: "Talk it through with Osiris",
-    body: "Osiris is a private AI companion students can use to reflect, check in, and find a next step. It supports students between moments of care and does not replace a clinician.",
-  },
-  {
-    title: "Find community on The Porch",
-    body: "The Porch is a peer space inside LoveJoy where students can connect with others who understand campus life and feel a little less alone.",
-  },
-  {
-    title: "See whether students are actually engaging",
-    body: "Authorized campus teams can review engagement and outcomes, so leadership can tell if the program is reaching students and where follow-up is needed.",
-  },
-] as const;
+];
 
 const journey = [
   {
@@ -206,6 +236,61 @@ function PhoneFrame({
   );
 }
 
+function VideoVisitMock() {
+  return (
+    <div
+      role="img"
+      aria-label="Demonstration LoveJoy video visit with a therapist"
+      className="mx-auto w-40 overflow-hidden rounded-[1.7rem] border-[5px] border-navy-deep bg-navy-deep shadow-[0_24px_50px_rgba(2,24,72,0.35)]"
+    >
+      <div className="relative aspect-[1206/2622] overflow-hidden bg-navy-deep">
+        <Image
+          src="/images/universities/video-visit-clinician.jpg"
+          alt=""
+          fill
+          sizes="160px"
+          className="object-cover object-[center_18%]"
+        />
+        <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/55 to-transparent px-2 pb-6 pt-2.5 text-center text-white">
+          <p className="text-[10px] font-semibold">Video Visit</p>
+          <p className="text-[9px] text-white/75">04:32</p>
+        </div>
+        <div className="absolute right-2 top-11 h-[3.6rem] w-[2.7rem] overflow-hidden rounded-lg ring-2 ring-white/80">
+          <Image
+            src="/images/universities/video-visit-black-male-student.jpg"
+            alt=""
+            fill
+            sizes="44px"
+            className="object-cover object-[center_18%]"
+          />
+        </div>
+        <div className="absolute bottom-[3.7rem] left-2 rounded-md bg-black/45 px-1.5 py-1 text-white backdrop-blur-sm">
+          <p className="text-[9px] font-semibold">Dr. Jasmine Clarke</p>
+          <p className="text-[8px] text-white/75">Therapist</p>
+        </div>
+        <div className="absolute inset-x-2 bottom-2 flex items-center justify-between rounded-full bg-black/55 px-1.5 py-1.5 text-white backdrop-blur-md">
+          {[
+            { label: "Mic", Icon: Mic },
+            { label: "Camera", Icon: Video },
+            { label: "Chat", Icon: MessageCircle },
+          ].map(({ label, Icon }) => (
+            <span key={label} className="flex w-7 flex-col items-center gap-0.5">
+              <Icon className="h-3 w-3" aria-hidden strokeWidth={1.75} />
+              <span className="text-[7px] text-white/80">{label}</span>
+            </span>
+          ))}
+          <span className="flex w-7 flex-col items-center gap-0.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#e23b3b]">
+              <PhoneOff className="h-2.5 w-2.5" aria-hidden strokeWidth={2} />
+            </span>
+            <span className="text-[7px] text-white/80">End</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function LaptopFrame({
   src,
   alt,
@@ -342,49 +427,67 @@ export function UniversityLanding() {
       </section>
 
       <section className="bg-white px-3 py-16 md:px-4 md:py-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-          <div className="relative">
-            <div
-              aria-hidden
-              className="absolute -left-8 top-8 h-48 w-48 rounded-full bg-sky/80 blur-2xl"
-            />
-            <div className="relative">
-              <LaptopFrame
-                src="/images/universities/org-overview-uh.png"
-                alt="LoveJoy organization overview with demonstration data"
-              />
-              <p className="mt-3 text-xs text-muted">
-                Organization workspace shown with demonstration data.
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
+            <div>
+              <p className="type-eyebrow text-navy">The LoveJoy advantage</p>
+              <h2 className="mt-3 type-section text-navy-deep">
+                More than telehealth — a connected campus mental health ecosystem.
+              </h2>
+              <p className="mt-4 type-body text-muted">
+                LoveJoy gives students a clear path to care, a team they can
+                reach, and support on the days between appointments. Your campus
+                gets one place to see whether that support is being used.
               </p>
             </div>
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute -right-6 top-6 h-40 w-40 rounded-full bg-sky/80 blur-2xl"
+              />
+              <div className="relative">
+                <LaptopFrame
+                  src="/images/universities/org-overview-uh.png"
+                  alt="LoveJoy organization overview with demonstration data"
+                />
+                <p className="mt-3 text-xs text-muted">
+                  Organization workspace shown with demonstration data.
+                </p>
+              </div>
+            </div>
           </div>
-          <div>
-            <p className="type-eyebrow text-navy">The LoveJoy advantage</p>
-            <h2 className="mt-3 type-section text-navy-deep">
-              More than telehealth — a connected campus mental health ecosystem.
-            </h2>
-            <p className="mt-4 type-body text-muted">
-              LoveJoy gives students a clear path to care, a team they can
-              reach, and support on the days between appointments. Your campus
-              gets one place to see whether that support is being used.
-            </p>
-            <ul className="mt-6 space-y-4">
-              {capabilities.map((item) => (
-                <li key={item.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-navy-deep">
-                    <Check className="h-3.5 w-3.5" aria-hidden strokeWidth={2.5} />
-                  </span>
-                  <span>
-                    <span className="block text-base font-semibold text-navy-deep">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 block type-body-sm text-muted">
-                      {item.body}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+
+          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+            {advantageGroups.map(({ title, Icon, items }) => (
+              <article
+                key={title}
+                className="rounded-[1.75rem] bg-atmosphere p-6 ring-1 ring-black/[0.04]"
+              >
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-navy shadow-sm ring-1 ring-black/[0.04]">
+                  <Icon className="h-5 w-5" aria-hidden strokeWidth={1.75} />
+                </span>
+                <h3 className="mt-4 font-display text-xl text-navy-deep">
+                  {title}
+                </h3>
+                <ul className="mt-5 space-y-4">
+                  {items.map((item) => (
+                    <li key={item.title} className="flex items-start gap-3">
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-navy-deep">
+                        <Check className="h-3.5 w-3.5" aria-hidden strokeWidth={2.5} />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-navy-deep">
+                          {item.title}
+                        </span>
+                        <span className="mt-1 block text-sm leading-6 text-muted">
+                          {item.body}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -411,15 +514,12 @@ export function UniversityLanding() {
                 Connect students with behavioral health professionals through a
                 convenient virtual care experience.
               </p>
-              <div className="mt-5 overflow-hidden rounded-2xl">
-                <Image
-                  src="/images/provider-app.png"
-                  alt="LoveJoy provider app showing a demonstration patient chart"
-                  width={720}
-                  height={1100}
-                  className="h-56 w-full object-cover object-[center_18%]"
-                />
+              <div className="mt-5 flex justify-center">
+                <VideoVisitMock />
               </div>
+              <p className="mt-3 text-center text-xs text-white/55">
+                Demonstration video visit.
+              </p>
             </article>
 
             <article className="group overflow-hidden rounded-[1.75rem] bg-white p-5 shadow-[0_10px_32px_rgba(2,24,72,0.08)] ring-1 ring-black/[0.04] transition hover:-translate-y-0.5 md:col-span-3">
