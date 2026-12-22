@@ -167,7 +167,7 @@ export default function TeamPage() {
       <link rel="preload" as="image" href="/images/team/team-hero.png" />
 
       {/* 1. Hero — navy extends under sticky header; breadcrumbs live in the hero */}
-      <section className="relative -mt-[4.5rem] bg-white pb-10 text-white md:-mt-[4.75rem] md:pb-14">
+      <section className="relative -mt-[5.5rem] bg-white pb-10 text-white md:-mt-24 md:pb-14">
         <div className="hero-shell hero-shell-flush-top bg-navy-atmosphere relative overflow-hidden">
           <div
             aria-hidden
@@ -183,11 +183,11 @@ export default function TeamPage() {
           />
           <div
             aria-hidden
-            className="team-hero-photo-blend pointer-events-none absolute inset-x-0 bottom-0 top-[22%] z-[1] md:inset-y-0 md:left-auto md:right-0 md:top-0 md:w-[58%] lg:w-[62%]"
+            className="team-hero-photo-blend pointer-events-none absolute inset-x-0 bottom-0 top-[5.75rem] z-[1] md:left-auto md:right-0 md:top-24 md:w-[58%] lg:w-[62%]"
           />
 
           <div className="relative z-10">
-            <div className="relative mx-auto max-w-7xl px-3 pt-[5.75rem] md:px-4 md:pt-28">
+            <div className="relative mx-auto max-w-7xl px-3 pt-[6.5rem] md:px-4 md:pt-32">
               <Breadcrumbs
                 variant="onNavy"
                 embedded

@@ -60,7 +60,7 @@ export function HomeHero() {
       <link rel="preload" as="image" href="/images/guy-hero.png" />
 
       {/* Hero — navy extends under the sticky header, square on every edge */}
-      <section className="relative -mt-[4.5rem] bg-white text-white md:-mt-[4.75rem]">
+      <section className="relative -mt-[5.5rem] bg-white text-white md:-mt-24">
         <div className="hero-shell hero-shell-flush-top bg-navy-atmosphere relative overflow-hidden">
           <div
             aria-hidden
@@ -79,11 +79,11 @@ export function HomeHero() {
           {/* Portrait as feathered background layer (right), dissolves into navy */}
           <div
             aria-hidden
-            className="hero-photo-blend pointer-events-none absolute inset-x-0 bottom-0 top-[22%] z-[1] md:inset-y-0 md:left-auto md:right-0 md:top-0 md:w-[58%] lg:w-[62%]"
+            className="hero-photo-blend pointer-events-none absolute inset-x-0 bottom-0 top-[5.75rem] z-[1] md:left-auto md:right-0 md:top-24 md:w-[58%] lg:w-[62%]"
           />
 
           <div className="relative z-10">
-            <div className="site-container relative grid items-center gap-8 px-3 pb-12 pt-[5.75rem] md:grid-cols-[1.05fr_0.95fr] md:gap-6 md:px-4 md:pb-14 md:pt-28 lg:pb-16">
+            <div className="site-container relative grid items-center gap-8 px-3 pb-12 pt-[6.5rem] md:grid-cols-[1.05fr_0.95fr] md:gap-6 md:px-4 md:pb-14 md:pt-32 lg:pb-16">
               <div className="max-w-xl">
                 <p className="animate-fade-up type-eyebrow text-gold">
                   Connected Behavioral Healthcare

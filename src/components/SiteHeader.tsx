@@ -2,21 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { LoveJoyLogo } from "@/components/LoveJoyLogo";
 import {
-  isExternalHref,
-  isNavLink,
-  isNavyHeroPage,
-  primaryNav,
-  siteConfig,
-} from "@/lib/site";
+  megaMenus,
+  menuHrefs,
+  type MegaMenu,
+  type MegaMenuItem,
+} from "@/lib/navigation";
+import { isExternalHref, isNavyHeroPage, siteConfig } from "@/lib/site";
 
 type SiteHeaderProps = {
   /** `standalone` (default) is the sticky full-width bar sitewide; `embedded` is for in-hero use if needed. */
@@ -55,7 +49,6 @@ function NavAnchor({
   );
 }
 
-/** True when pathname is this nav href or a nested route under it. */
 function isHrefActive(pathname: string, href: string): boolean {
   if (isExternalHref(href)) return false;
   const pathOnly = href.split("#")[0] || "/";
@@ -63,12 +56,18 @@ function isHrefActive(pathname: string, href: string): boolean {
   return pathname === pathOnly || pathname.startsWith(`${pathOnly}/`);
 }
 
+function menuIsActive(pathname: string, menu: MegaMenu): boolean {
+  return menuHrefs(menu).some((href) => isHrefActive(pathname, href));
+}
+
 function ChevronIcon({ open }: { open: boolean }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 12 12"
-      className={`h-3 w-3 transition ${open ? "rotate-180" : ""}`}
+      className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+        open ? "rotate-180" : ""
+      }`}
       fill="none"
     >
       <path
@@ -82,156 +81,107 @@ function ChevronIcon({ open }: { open: boolean }) {
   );
 }
 
-function NavDropdown({
-  label,
-  href,
-  items,
-  active,
+function MegaMenuLink({
+  item,
+  onNavigate,
 }: {
-  label: string;
-  href?: string;
-  items: readonly { href: string; label: string }[];
-  active: boolean;
+  item: MegaMenuItem;
+  onNavigate: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const menuId = useId();
-  const highlight = active || open;
-
-  useEffect(() => {
-    function onPointerDown(event: MouseEvent) {
-      if (!ref.current?.contains(event.target as Node)) setOpen(false);
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, []);
-
-  const labelClass = `type-nav transition-colors ${
-    highlight ? "text-gold" : "text-white/85 hover:text-white"
-  }`;
-
+  const Icon = item.icon;
   return (
-    <div
-      ref={ref}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlurCapture={(event) => {
-        if (!ref.current?.contains(event.relatedTarget as Node)) {
-          setOpen(false);
-        }
-      }}
+    <NavAnchor
+      href={item.href}
+      onClick={onNavigate}
+      className="group flex items-start gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
     >
-      <div className={`inline-flex items-center gap-0.5 ${labelClass}`}>
-        {href ? (
-          <NavAnchor href={href} className={labelClass}>
-            {label}
-          </NavAnchor>
-        ) : (
-          <span className={labelClass}>{label}</span>
-        )}
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-haspopup="true"
-          aria-controls={menuId}
-          aria-label={`${label} menu`}
-          className={`inline-flex items-center justify-center rounded p-0.5 transition-colors ${
-            highlight ? "text-gold" : "text-white/85 hover:text-white"
-          }`}
-          onClick={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            setOpen((value) => !value);
-          }}
-        >
-          <ChevronIcon open={open} />
-        </button>
-      </div>
-      {open ? (
-        <div
-          id={menuId}
-          className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-3"
-        >
-          <div className="rounded-2xl border border-white/10 bg-navy-deep/95 p-2 shadow-xl backdrop-blur-md">
-            {items.map((child) => (
-              <NavAnchor
-                key={child.href}
-                href={child.href}
-                onClick={() => setOpen(false)}
-                className="type-nav block rounded-xl px-3 py-2.5 text-white/85 transition hover:bg-white/10 hover:text-white"
-              >
-                {child.label}
-              </NavAnchor>
-            ))}
-          </div>
-        </div>
-      ) : null}
-    </div>
+      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold">
+        <Icon className="h-4 w-4" aria-hidden strokeWidth={1.75} />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-base font-medium leading-snug text-white">
+          {item.label}
+        </span>
+        <span className="mt-1 block text-xs leading-snug text-white/70">
+          {item.description}
+        </span>
+      </span>
+    </NavAnchor>
   );
 }
 
-function MobileNavDropdown({
-  label,
-  href,
-  items,
+function MegaMenuPanel({
+  menu,
   onNavigate,
 }: {
-  label: string;
-  href?: string;
-  items: readonly { href: string; label: string }[];
+  menu: MegaMenu;
   onNavigate: () => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const menuId = useId();
+  const columns = menu.groups.length > 1 ? "xl:grid-cols-2" : "grid-cols-1";
 
   return (
-    <div className="py-1">
-      <div className="flex items-center gap-1">
-        {href ? (
-          <NavAnchor
-            href={href}
-            onClick={onNavigate}
-            className="min-w-0 flex-1 rounded-2xl px-3 py-3 text-2xl font-display text-white transition hover:bg-white/5"
-          >
-            {label}
-          </NavAnchor>
-        ) : (
-          <span className="min-w-0 flex-1 px-3 py-3 text-2xl font-display text-white">
-            {label}
-          </span>
-        )}
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-haspopup="true"
-          aria-controls={menuId}
-          aria-label={`${expanded ? "Collapse" : "Expand"} ${label} menu`}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
-          onClick={() => setExpanded((value) => !value)}
-        >
-          <ChevronIcon open={expanded} />
-        </button>
-      </div>
-      {expanded ? (
-        <div id={menuId} className="mt-1 flex flex-col pl-2">
-          {items.map((child) => (
-            <NavAnchor
-              key={child.href}
-              href={child.href}
-              onClick={onNavigate}
-              className="rounded-2xl px-3 py-3 text-xl font-display text-white/85 transition hover:bg-white/5 hover:text-white"
+    <div className="rounded-[1.35rem] border border-white/10 bg-navy p-3 shadow-[0_18px_50px_rgba(2,24,72,0.28)] xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none">
+      <div
+        className={`grid gap-4 ${
+          menu.groups.length > 1
+            ? "xl:grid-cols-2"
+            : menu.promo
+              ? "xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+              : columns
+        }`}
+      >
+        {menu.groups.map((group, index) => (
+          <div key={group.label ?? menu.id} className="min-w-0">
+            {group.label ? (
+              <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                {group.label}
+              </p>
+            ) : null}
+            <div
+              className={
+                menu.groups.length === 1
+                  ? "grid gap-1 sm:grid-cols-2 xl:grid-cols-3"
+                  : "flex flex-col"
+              }
             >
-              {child.label}
-            </NavAnchor>
-          ))}
+              {group.items.map((item) => (
+                <MegaMenuLink
+                  key={item.id}
+                  item={item}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </div>
+            {menu.promo && index === menu.groups.length - 1 ? (
+              <div className="mt-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                <p className="text-base font-medium text-white">{menu.promo.title}</p>
+                <p className="mt-1 text-xs leading-snug text-white/70">
+                  {menu.promo.body}
+                </p>
+                <NavAnchor
+                  href={menu.promo.ctaHref}
+                  onClick={onNavigate}
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  {menu.promo.ctaLabel}
+                  <span aria-hidden>→</span>
+                </NavAnchor>
+              </div>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      {menu.footer ? (
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-3 py-3">
+          <p className="text-base text-white">{menu.footer.text}</p>
+          <NavAnchor
+            href={menu.footer.ctaHref}
+            onClick={onNavigate}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            {menu.footer.ctaLabel}
+            <span aria-hidden>→</span>
+          </NavAnchor>
         </div>
       ) : null}
     </div>
@@ -248,9 +198,9 @@ function HeaderCta({
   onNavigate?: () => void;
 }) {
   const className =
-    "type-button group inline-flex items-center gap-2.5 rounded-full bg-gold py-2 pl-5 pr-2 text-navy-deep transition hover:brightness-105";
+    "type-button group inline-flex items-center gap-2.5 rounded-full bg-gold py-2 pl-5 pr-2 text-navy-deep transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
   const arrow = (
-    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white transition group-hover:translate-x-0.5">
+    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white transition group-hover:translate-x-0.5 motion-reduce:transition-none">
       <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
         <path
           d="M3 8h10M9 4l4 4-4 4"
@@ -288,10 +238,19 @@ function HeaderCta({
 
 export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openState, setOpenState] = useState<{
+    id: string;
+    path: string;
+    pinned: boolean;
+  } | null>(null);
+  const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const closeTimer = useRef<number | null>(null);
+  const panelId = useId();
   const isStandalone = variant === "standalone";
-  /** Navy photo / PageHero pages: overlay transparent nav on flush hero. */
   const overlaysHero = isNavyHeroPage(pathname);
   const isIndividuals =
     pathname === "/for-individuals" ||
@@ -309,6 +268,34 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
     : isOrganizations
       ? siteConfig.referAPatientUrl
       : "/download";
+  const openMenuId = openState?.path === pathname ? openState.id : null;
+  const menuPinned = openState?.path === pathname ? openState.pinned : false;
+
+  function clearCloseTimer() {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+
+  function closeMenus() {
+    clearCloseTimer();
+    setOpenState(null);
+  }
+
+  function openMenuById(id: string, pinned = false) {
+    clearCloseTimer();
+    setOpenState({ id, path: pathname, pinned });
+  }
+
+  function scheduleClose() {
+    if (menuPinned) return;
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => {
+      setOpenState(null);
+      closeTimer.current = null;
+    }, 160);
+  }
 
   useEffect(() => {
     if (!isStandalone) return;
@@ -320,65 +307,102 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [isStandalone]);
 
+  useEffect(() => {
+    function onPointerDown(event: MouseEvent) {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        clearCloseTimer();
+        setOpenState(null);
+      }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (openMenuId) {
+        const trigger = triggerRefs.current[openMenuId];
+        clearCloseTimer();
+        setOpenState(null);
+        trigger?.focus();
+      }
+      setMobileOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenuId]);
+
+  const menuOpen = Boolean(openMenuId);
   const shellClass = isStandalone
     ? overlaysHero
       ? `sticky top-0 z-50 w-full transition-[background-color,backdrop-filter] ${
-          scrolled
+          scrolled || menuOpen
             ? "bg-navy/95 backdrop-blur-md"
             : "bg-transparent"
         }`
       : `sticky top-0 z-50 w-full bg-navy-atmosphere transition-[background-color,box-shadow,backdrop-filter] ${
-          scrolled
+          scrolled || menuOpen
             ? "bg-navy/95 backdrop-blur-md shadow-[0_8px_30px_rgba(2,24,72,0.25)]"
             : ""
         }`
     : "relative z-30";
 
   const innerClass = isStandalone
-    ? "site-container flex items-center justify-between gap-4 px-3 py-4 md:px-4"
+    ? "site-container flex items-center justify-between gap-4 px-3 pb-4 pt-7 md:px-4 md:pt-8"
     : "site-container flex items-center justify-between gap-4 px-3 py-5 md:px-4 md:py-6";
 
   return (
-    <header className={shellClass}>
+    <>
+      <header
+        ref={headerRef}
+        className={shellClass}
+        onMouseEnter={clearCloseTimer}
+        onMouseLeave={scheduleClose}
+      >
       <div className={innerClass}>
         <Link
           href="/"
-          className="relative z-50 flex shrink-0 items-center transition-opacity hover:opacity-90"
-          onClick={() => setOpen(false)}
+          className="relative z-50 flex shrink-0 items-center transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          onClick={() => {
+            setMobileOpen(false);
+            closeMenus();
+          }}
         >
           <LoveJoyLogo className="h-10 w-auto md:h-11" />
         </Link>
 
-        <nav className="hidden items-center gap-7 xl:flex">
-          {primaryNav.map((item) => {
-            if (!isNavLink(item)) {
-              const active =
-                (item.href ? isHrefActive(pathname, item.href) : false) ||
-                item.children.some((child) =>
-                  isHrefActive(pathname, child.href),
-                );
-              return (
-                <NavDropdown
-                  key={item.label}
-                  label={item.label}
-                  href={item.href}
-                  items={item.children}
-                  active={active}
-                />
-              );
-            }
-
-            const active = isHrefActive(pathname, item.href);
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-8 xl:flex"
+        >
+          {megaMenus.map((menu) => {
+            const open = openMenuId === menu.id;
+            const active = open || menuIsActive(pathname, menu);
             return (
-              <NavAnchor
-                key={item.href + item.label}
-                href={item.href}
-                className={`type-nav transition-colors ${
-                  active ? "text-gold" : "text-white/85 hover:text-white"
-                }`}
+              <div
+                key={menu.id}
+                className="relative"
+                onMouseEnter={() => openMenuById(menu.id, menuPinned)}
               >
-                {item.label}
-              </NavAnchor>
+                <button
+                  ref={(node) => {
+                    triggerRefs.current[menu.id] = node;
+                  }}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={open ? `${panelId}-${menu.id}` : undefined}
+                  className={`inline-flex items-center gap-1.5 rounded-md text-base font-semibold leading-none tracking-[0.01em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                    active ? "text-gold" : "text-white hover:text-white"
+                  }`}
+                  onClick={() => {
+                    if (openMenuId === menu.id && menuPinned) closeMenus();
+                    else openMenuById(menu.id, true);
+                  }}
+                >
+                  {menu.label}
+                  <ChevronIcon open={open} />
+                </button>
+              </div>
             );
           })}
         </nav>
@@ -389,73 +413,94 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
 
         <button
           type="button"
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="relative z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur xl:hidden"
-          onClick={() => setOpen((value) => !value)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          className="relative z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold xl:hidden"
+          onClick={() => setMobileOpen((value) => !value)}
         >
           <span className="sr-only">Menu</span>
           <span className="flex w-5 flex-col gap-1.5">
             <span
-              className={`h-0.5 w-full bg-current transition ${
-                open ? "translate-y-2 rotate-45" : ""
+              className={`h-0.5 w-full bg-current transition motion-reduce:transition-none ${
+                mobileOpen ? "translate-y-2 rotate-45" : ""
               }`}
             />
             <span
-              className={`h-0.5 w-full bg-current transition ${
-                open ? "opacity-0" : ""
+              className={`h-0.5 w-full bg-current transition motion-reduce:transition-none ${
+                mobileOpen ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`h-0.5 w-full bg-current transition ${
-                open ? "-translate-y-2 -rotate-45" : ""
+              className={`h-0.5 w-full bg-current transition motion-reduce:transition-none ${
+                mobileOpen ? "-translate-y-2 -rotate-45" : ""
               }`}
             />
           </span>
         </button>
       </div>
 
+      {openMenuId ? (
+        <div
+          id={`${panelId}-${openMenuId}`}
+          className="absolute inset-x-0 top-full hidden border-t border-white/10 bg-navy shadow-[0_18px_40px_rgba(2,24,72,0.35)] xl:block"
+        >
+          <div className="site-container min-h-[32rem] px-3 py-5 md:px-4">
+            <MegaMenuPanel
+              menu={megaMenus.find((menu) => menu.id === openMenuId)!}
+              onNavigate={closeMenus}
+            />
+          </div>
+        </div>
+      ) : null}
+    </header>
+
       <div
-        className={`fixed inset-0 z-40 bg-navy-deep/95 px-6 pt-24 backdrop-blur-md transition xl:hidden ${
-          open
+        className={`fixed inset-0 z-40 overflow-y-auto bg-navy/95 px-4 pb-10 pt-28 backdrop-blur-md transition xl:hidden motion-reduce:transition-none ${
+          mobileOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
         }`}
       >
-        <nav className="flex flex-col gap-1">
-          {primaryNav.map((item) => {
-            if (!isNavLink(item)) {
-              return (
-                <MobileNavDropdown
-                  key={item.label}
-                  label={item.label}
-                  href={item.href}
-                  items={item.children}
-                  onNavigate={() => setOpen(false)}
-                />
-              );
-            }
-
+        <nav aria-label="Primary" className="mx-auto flex max-w-lg flex-col gap-1">
+          {megaMenus.map((menu) => {
+            const expanded = expandedMobileId === menu.id;
+            const sectionId = `${panelId}-${menu.id}`;
             return (
-              <NavAnchor
-                key={item.href + item.label}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-2xl px-3 py-3 text-2xl font-display text-white transition hover:bg-white/5"
-              >
-                {item.label}
-              </NavAnchor>
+              <div key={menu.id} className="border-b border-white/10 py-1">
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={sectionId}
+                  className="flex min-h-12 w-full items-center justify-between rounded-2xl px-3 py-3 text-left text-2xl font-display text-white transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  onClick={() =>
+                    setExpandedMobileId((current) =>
+                      current === menu.id ? null : menu.id,
+                    )
+                  }
+                >
+                  {menu.label}
+                  <ChevronIcon open={expanded} />
+                </button>
+                {expanded ? (
+                  <div id={sectionId} className="pb-3">
+                    <MegaMenuPanel
+                      menu={menu}
+                      onNavigate={() => setMobileOpen(false)}
+                    />
+                  </div>
+                ) : null}
+              </div>
             );
           })}
-          <div className="mt-4">
+          <div className="mt-4 px-1">
             <HeaderCta
               label={ctaLabel}
               href={ctaHref}
-              onNavigate={() => setOpen(false)}
+              onNavigate={() => setMobileOpen(false)}
             />
           </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

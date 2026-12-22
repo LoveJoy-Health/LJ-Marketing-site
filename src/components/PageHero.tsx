@@ -10,8 +10,8 @@ type PageHeroProps = {
 
 export function PageHero({ title, description, eyebrow, actions }: PageHeroProps) {
   return (
-    <section className="relative -mt-[4.5rem] bg-white pb-2 text-white md:-mt-[4.75rem]">
-      <div className="hero-shell hero-shell-flush-top bg-navy-atmosphere relative overflow-hidden py-14 pt-[5.75rem] md:py-16 md:pt-28">
+    <section className="relative -mt-[5.5rem] bg-white pb-2 text-white md:-mt-24">
+      <div className="hero-shell hero-shell-flush-top bg-navy-atmosphere relative overflow-hidden py-14 pt-[6.5rem] md:py-16 md:pt-32">
         <div
           aria-hidden
           className="bg-starfield pointer-events-none absolute inset-0 opacity-40"

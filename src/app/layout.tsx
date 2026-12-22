@@ -77,12 +77,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable}`}
+    >
       <body className="min-h-screen antialiased">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <div className="print-hide">
-          <SiteHeader />
-        </div>
+        <SiteHeader />
         <main>
           <div className="print-hide">
             <LayoutBreadcrumbs />

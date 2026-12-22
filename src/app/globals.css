@@ -289,6 +289,12 @@
         rgba(4, 34, 104, 0.55) 14%,
         rgba(4, 34, 104, 0.18) 36%,
         transparent 58%
+      ),
+      linear-gradient(
+        to bottom,
+        #021848 0%,
+        rgba(2, 24, 72, 0.55) 10%,
+        transparent 22%
       );
     pointer-events: none;
   }
@@ -389,6 +395,12 @@
         rgba(4, 34, 104, 0.55) 14%,
         rgba(4, 34, 104, 0.18) 36%,
         transparent 58%
+      ),
+      linear-gradient(
+        to bottom,
+        #021848 0%,
+        rgba(2, 24, 72, 0.55) 10%,
+        transparent 22%
       );
     pointer-events: none;
   }
