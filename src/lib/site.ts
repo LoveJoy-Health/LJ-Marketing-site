@@ -283,6 +283,7 @@ const NAVY_HERO_EXACT = new Set([
   "/for-providers",
   "/for-navigators",
   "/for-organizations",
+  "/for-organizations/universities",
   "/about",
   "/about/team",
   "/about/contact",

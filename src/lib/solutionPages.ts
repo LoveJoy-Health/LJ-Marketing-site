@@ -306,9 +306,9 @@ export const solutionPages: readonly SolutionPage[] = [
     slug: "universities",
     title: "Universities & Colleges",
     description: "Support student mental health and wellbeing",
-    seoTitle: "Student Mental Health Support for Universities and Colleges",
+    seoTitle: "University & College Mental Health Solutions",
     seoDescription:
-      "LoveJoy helps colleges and universities extend student mental health support beyond the counseling center with clearer paths to care, community, and campus engagement visibility.",
+      "Support student mental health with LoveJoy Health's connected behavioral health platform, virtual care, assessments, care navigation and campus wellbeing tools.",
     eyebrow: "Universities & colleges",
     heroTitle: "Support students beyond the counseling center.",
     heroDescription:

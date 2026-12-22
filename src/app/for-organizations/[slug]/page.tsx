@@ -14,7 +14,9 @@ type SolutionRouteProps = {
 };
 
 export function generateStaticParams() {
-  return solutionPages.map((page) => ({ slug: page.slug }));
+  return solutionPages
+    .filter((page) => page.slug !== "universities")
+    .map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({
