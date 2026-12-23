@@ -297,7 +297,7 @@ export function PorchLanding() {
             </article>
             <article className="rounded-[1.6rem] bg-white p-6 shadow-sm ring-1 ring-navy/5">
               <Image
-                src="/images/osiris/osiris-glass-orb.png"
+                src="/images/osiris-planet.png"
                 alt=""
                 width={48}
                 height={48}
