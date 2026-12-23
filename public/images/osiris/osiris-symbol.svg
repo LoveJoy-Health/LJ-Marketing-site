@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Osiris symbol">
+  <defs>
+    <radialGradient id="symbolOrb" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#d7e6ff"/>
+      <stop offset="38%" stop-color="#557BFF"/>
+      <stop offset="100%" stop-color="#6d4fd6"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="url(#symbolOrb)"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+  <path d="M64 22 L72 56 L106 64 L72 72 L64 106 L56 72 L22 64 L56 56 Z" fill="#ffffff"/>
+</svg>
