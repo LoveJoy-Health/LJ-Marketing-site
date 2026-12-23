@@ -288,6 +288,7 @@ const NAVY_HERO_EXACT = new Set([
   "/for-organizations/community-health",
   "/for-organizations/government",
   "/for-organizations/health-systems",
+  "/for-organizations/health-plans",
   "/about",
   "/about/team",
   "/about/contact",

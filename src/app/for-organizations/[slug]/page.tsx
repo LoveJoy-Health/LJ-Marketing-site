@@ -21,7 +21,8 @@ export function generateStaticParams() {
         page.slug !== "rural-health" &&
         page.slug !== "community-health" &&
         page.slug !== "government" &&
-        page.slug !== "health-systems",
+        page.slug !== "health-systems" &&
+        page.slug !== "health-plans",
     )
     .map((page) => ({ slug: page.slug }));
 }
