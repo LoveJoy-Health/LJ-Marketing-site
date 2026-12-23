@@ -107,12 +107,12 @@ export function OsirisLanding() {
               />
             </svg>
             <Image
-              src="/images/osiris/osiris-glass-orb.png"
-              alt="Osiris glass symbol with a four-pointed star"
-              width={420}
-              height={420}
+              src="/images/osiris-planet.png"
+              alt="Osiris"
+              width={1024}
+              height={682}
               priority
-              className="osiris-orb relative z-10 w-[58%] md:absolute md:left-1/2 md:top-[22%] md:w-[52%] md:-translate-x-1/2"
+              className="osiris-orb relative z-10 w-[62%] md:absolute md:left-1/2 md:top-[20%] md:w-[54%] md:-translate-x-1/2"
             />
             <div className="absolute right-0 top-0 hidden w-[48%] md:block">
               <InsightsLaptop
@@ -141,11 +141,11 @@ export function OsirisLanding() {
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <Image
-              src="/images/osiris/osiris-lockup-light.svg"
-              alt="Osiris by LoveJoy Health"
-              width={280}
-              height={56}
-              className="mx-auto h-12 w-auto"
+              src="/images/osiris-planet.png"
+              alt="Osiris"
+              width={1024}
+              height={682}
+              className="mx-auto h-16 w-auto"
             />
             <p className="mt-6 type-eyebrow text-[#557BFF]">Meet Osiris</p>
             <h2 className="mt-3 type-section text-navy-deep">
@@ -375,11 +375,11 @@ export function OsirisLanding() {
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div>
               <Image
-                src="/images/osiris/osiris-symbol.svg"
+                src="/images/osiris-planet.png"
                 alt=""
-                width={72}
-                height={72}
-                className="h-16 w-16"
+                width={1024}
+                height={682}
+                className="h-16 w-auto"
               />
               <p className="mt-6 type-eyebrow text-gold">Built around people</p>
               <h2 className="mt-3 type-section">

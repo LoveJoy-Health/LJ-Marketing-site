@@ -90,11 +90,11 @@ export function OsirisAudience() {
 
       <div className="relative min-h-[28rem] overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_30%_20%,rgba(85,123,255,0.28),transparent_42%),radial-gradient(circle_at_80%_70%,rgba(146,117,237,0.28),transparent_40%),linear-gradient(160deg,#071632_0%,#102D78_100%)] p-6 md:p-10">
         <Image
-          src="/images/osiris/osiris-glass-orb.png"
+          src="/images/osiris-planet.png"
           alt=""
-          width={280}
-          height={280}
-          className="osiris-orb pointer-events-none absolute -right-6 -top-8 w-36 opacity-90 md:w-48"
+          width={1024}
+          height={682}
+          className="osiris-orb pointer-events-none absolute -right-4 -top-6 w-40 opacity-95 md:w-52"
         />
         {active.frame === "phone" ? (
           <OsirisPhone
