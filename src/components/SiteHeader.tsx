@@ -6,7 +6,6 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { LoveJoyLogo } from "@/components/LoveJoyLogo";
 import {
   megaMenus,
-  menuHrefs,
   type MegaMenu,
   type MegaMenuItem,
 } from "@/lib/navigation";
@@ -49,15 +48,34 @@ function NavAnchor({
   );
 }
 
-function isHrefActive(pathname: string, href: string): boolean {
-  if (isExternalHref(href)) return false;
+function hrefMatchLength(pathname: string, href: string): number {
+  if (isExternalHref(href)) return 0;
   const pathOnly = href.split("#")[0] || "/";
-  if (pathOnly === "/") return false;
-  return pathname === pathOnly || pathname.startsWith(`${pathOnly}/`);
+  if (pathOnly === "/") return 0;
+  if (pathname === pathOnly || pathname.startsWith(`${pathOnly}/`)) {
+    return pathOnly.length;
+  }
+  return 0;
+}
+
+function menuMatchScore(pathname: string, menu: MegaMenu): number {
+  return menu.groups.reduce((best, group) => {
+    const groupBest = group.items.reduce(
+      (itemBest, item) => Math.max(itemBest, hrefMatchLength(pathname, item.href)),
+      0,
+    );
+    return Math.max(best, groupBest);
+  }, 0);
 }
 
 function menuIsActive(pathname: string, menu: MegaMenu): boolean {
-  return menuHrefs(menu).some((href) => isHrefActive(pathname, href));
+  const score = menuMatchScore(pathname, menu);
+  if (score === 0) return false;
+  const best = megaMenus.reduce(
+    (current, candidate) => Math.max(current, menuMatchScore(pathname, candidate)),
+    0,
+  );
+  return score === best;
 }
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -242,13 +260,12 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
   const [openState, setOpenState] = useState<{
     id: string;
     path: string;
-    pinned: boolean;
   } | null>(null);
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const closeTimer = useRef<number | null>(null);
   const panelId = useId();
   const isStandalone = variant === "standalone";
   const overlaysHero = isNavyHeroPage(pathname);
@@ -269,32 +286,20 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
       ? siteConfig.referAPatientUrl
       : "/download";
   const openMenuId = openState?.path === pathname ? openState.id : null;
-  const menuPinned = openState?.path === pathname ? openState.pinned : false;
-
-  function clearCloseTimer() {
-    if (closeTimer.current !== null) {
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-  }
 
   function closeMenus() {
-    clearCloseTimer();
     setOpenState(null);
   }
 
-  function openMenuById(id: string, pinned = false) {
-    clearCloseTimer();
-    setOpenState({ id, path: pathname, pinned });
+  function openMenuById(id: string) {
+    setOpenState({ id, path: pathname });
   }
 
-  function scheduleClose() {
-    if (menuPinned) return;
-    clearCloseTimer();
-    closeTimer.current = window.setTimeout(() => {
-      setOpenState(null);
-      closeTimer.current = null;
-    }, 160);
+  function focusFirstPanelLink() {
+    const firstLink = panelRef.current?.querySelector<HTMLElement>(
+      "a[href], button:not([disabled])",
+    );
+    firstLink?.focus();
   }
 
   useEffect(() => {
@@ -310,7 +315,6 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
   useEffect(() => {
     function onPointerDown(event: MouseEvent) {
       if (!headerRef.current?.contains(event.target as Node)) {
-        clearCloseTimer();
         setOpenState(null);
       }
     }
@@ -318,7 +322,6 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
       if (event.key !== "Escape") return;
       if (openMenuId) {
         const trigger = triggerRefs.current[openMenuId];
-        clearCloseTimer();
         setOpenState(null);
         trigger?.focus();
       }
@@ -330,6 +333,11 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
+  }, [openMenuId]);
+
+  useEffect(() => {
+    if (!openMenuId) return;
+    focusFirstPanelLink();
   }, [openMenuId]);
 
   const menuOpen = Boolean(openMenuId);
@@ -353,12 +361,7 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className={shellClass}
-        onMouseEnter={clearCloseTimer}
-        onMouseLeave={scheduleClose}
-      >
+      <header ref={headerRef} className={shellClass}>
       <div className={innerClass}>
         <Link
           href="/"
@@ -379,11 +382,7 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
             const open = openMenuId === menu.id;
             const active = open || menuIsActive(pathname, menu);
             return (
-              <div
-                key={menu.id}
-                className="relative"
-                onMouseEnter={() => openMenuById(menu.id, menuPinned)}
-              >
+              <div key={menu.id} className="relative">
                 <button
                   ref={(node) => {
                     triggerRefs.current[menu.id] = node;
@@ -395,8 +394,16 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
                     active ? "text-gold" : "text-white hover:text-white"
                   }`}
                   onClick={() => {
-                    if (openMenuId === menu.id && menuPinned) closeMenus();
-                    else openMenuById(menu.id, true);
+                    if (openMenuId === menu.id) {
+                      closeMenus();
+                      return;
+                    }
+                    openMenuById(menu.id);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "ArrowDown") return;
+                    event.preventDefault();
+                    openMenuById(menu.id);
                   }}
                 >
                   {menu.label}
@@ -441,6 +448,7 @@ export function SiteHeader({ variant = "standalone" }: SiteHeaderProps) {
 
       {openMenuId ? (
         <div
+          ref={panelRef}
           id={`${panelId}-${openMenuId}`}
           className="absolute inset-x-0 top-full hidden border-t border-white/10 bg-navy shadow-[0_18px_40px_rgba(2,24,72,0.35)] xl:block"
         >

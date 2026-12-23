@@ -106,7 +106,7 @@ export const megaMenus: readonly MegaMenu[] = [
             id: "platform-overview",
             label: "Platform Overview",
             description: "One connected behavioral health ecosystem",
-            href: "/for-organizations/platform",
+            href: "/for-organizations",
             icon: LayoutGrid,
           },
           {
@@ -120,14 +120,14 @@ export const megaMenus: readonly MegaMenu[] = [
             id: "clinical-workspace",
             label: "Clinical Workspace",
             description: "Deliver and manage behavioral healthcare",
-            href: "/for-providers/platform",
+            href: "/for-providers",
             icon: Stethoscope,
           },
           {
             id: "care-navigation",
             label: "Care Navigation",
             description: "Coordinate care and close referral gaps",
-            href: "/for-organizations/navigation",
+            href: "/for-navigators",
             icon: Route,
           },
           {
@@ -162,7 +162,7 @@ export const megaMenus: readonly MegaMenu[] = [
     footer: {
       text: "One platform. More connected care.",
       ctaLabel: "Explore Platform",
-      ctaHref: "/for-organizations/platform",
+      ctaHref: "/for-organizations",
     },
   },
   {
