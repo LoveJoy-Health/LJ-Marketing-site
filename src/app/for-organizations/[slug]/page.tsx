@@ -22,7 +22,9 @@ export function generateStaticParams() {
         page.slug !== "community-health" &&
         page.slug !== "government" &&
         page.slug !== "health-systems" &&
-        page.slug !== "health-plans",
+        page.slug !== "health-plans" &&
+        page.slug !== "employers" &&
+        page.slug !== "student-athletes",
     )
     .map((page) => ({ slug: page.slug }));
 }
